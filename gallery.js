@@ -39,6 +39,23 @@ const iconsPerPage = 12;
 let currentRequestToken = 0;
 let API_BASE = "";
 
+// ----------------------------------
+// GEEDEE DOT SEE ES ES HELPERS
+// ----------------------------------
+function openPopup(popupId) {
+  const popup = document.getElementById(popupId);
+  if (!popup.open) popup.showModal();
+}
+
+function closePopup(popupId) {
+  document.getElementById(popupId).close();
+}
+
+function setGoldText(element, text) {
+  element.textContent = text;
+  element.dataset.text = text;
+}
+
 const GAMEMODE_NAMES = ["Cube", "Ship", "Ball", "UFO", "Wave", "Robot", "Spider", "Swing", "Jetpack"];
 const DEFAULT_FILENAME_TEMPLATE = "{iconName}-({iconFilenames})";
 
@@ -77,39 +94,39 @@ function setupControls() {
 
   // search
   document.getElementById("btnOpenSearch").addEventListener("click", () => {
-	document.getElementById("searchPopup").classList.add("active");
+	openPopup("searchPopup");
   });
   document.getElementById("btnCloseSearch").addEventListener("click", () => {
-	document.getElementById("searchPopup").classList.remove("active");
+	closePopup("searchPopup");
   });
   document.getElementById("btnRunSearch").addEventListener("click", () => {
-	document.getElementById("searchPopup").classList.remove("active");
+	closePopup("searchPopup");
 	applyFilters();
   });
 
   // settings
   document.getElementById("btnOpenSettings").addEventListener("click", () => {
-	document.getElementById("settingsPopup").classList.add("active");
+	openPopup("settingsPopup");
   });
   document.getElementById("btnCloseSettings").addEventListener("click", () => {
-	document.getElementById("settingsPopup").classList.remove("active");
+	closePopup("settingsPopup");
   });
   document.getElementById("btnSaveSettings").addEventListener("click", () => {
 	localStorage.setItem(
 	  "gdGalleryFilename",
 	  document.getElementById("customFilename").value,
 	);
-	document.getElementById("settingsPopup").classList.remove("active");
+	closePopup("settingsPopup");
   });
 
   // popups
   document.getElementById("btnInfoFilename").addEventListener("click", () => {
-	document.getElementById("filenameInfoPopup").classList.add("active");
+	openPopup("filenameInfoPopup");
   });
   document
 	.getElementById("btnCloseFilenameInfo")
 	.addEventListener("click", () => {
-	  document.getElementById("filenameInfoPopup").classList.remove("active");
+	  closePopup("filenameInfoPopup");
 	});
 
   // page controls
@@ -122,19 +139,19 @@ function setupControls() {
 
   // goto page
   document.getElementById("btnOpenPagePopup").addEventListener("click", () => {
-	document.getElementById("pagePopup").classList.add("active");
+	openPopup("pagePopup");
 	document.getElementById("pageInput").focus();
   });
 
   document.getElementById("btnClosePage").addEventListener("click", () => {
-	document.getElementById("pagePopup").classList.remove("active");
+	closePopup("pagePopup");
   });
 
   document.getElementById("btnRunPage").addEventListener("click", () => {
 	const pageNum = parseInt(document.getElementById("pageInput").value);
 	if (!isNaN(pageNum)) goToPage(pageNum);
 
-	document.getElementById("pagePopup").classList.remove("active");
+	closePopup("pagePopup");
 	document.getElementById("pageInput").value = ""; // clear input
   });
 
@@ -306,8 +323,7 @@ function renderGallery() {
 	empty.style.display = "flow-root";
 	document.getElementById("btnPrevPage").style.display = "none";
 	document.getElementById("btnNextPage").style.display = "none";
-	document.getElementById("statsLabel").textContent =
-	  `Showing 0 through 0 out of 0`;
+		setGoldText(document.getElementById("statsLabel"), `Showing 0 through 0 out of 0`);
 	document.getElementById("pageBtnText").textContent = "0";
 	return;
   }
@@ -316,8 +332,10 @@ function renderGallery() {
   const startIndex = (currentPage - 1) * iconsPerPage;
   const endIndex = startIndex + currentIcons.length;
 
-  document.getElementById("statsLabel").textContent =
-	`Showing ${startIndex + 1} through ${endIndex} out of ${totalIcons}`;
+	setGoldText(
+		document.getElementById("statsLabel"),
+		`Showing ${startIndex + 1} through ${endIndex} out of ${totalIcons}`,
+	);
   document.getElementById("pageBtnText").textContent = currentPage;
   document.getElementById("btnPrevPage").style.display =
 	currentPage > 1 ? "block" : "none";
@@ -334,7 +352,7 @@ function buildCard(icon) {
 
   const collaborators = icon.collaborators || [];
   const collabStr = collaborators.length
-	? `<span class="font-pusab"> & </span><a href="https://gdbrowser.com/u/${encodeURIComponent(collaborators[0])}" target="_blank" style="text-decoration: none;" class="font-golden">${escHtml(collaborators.join(", "))}</a>`
+		? ` <span class="gd-pusab">&amp;</span> <a href="https://gdbrowser.com/u/${encodeURIComponent(collaborators[0])}" target="_blank" style="text-decoration: none;" class="gd-goldfont" data-text="${escHtml(collaborators.join(", "))}">${escHtml(collaborators.join(", "))}</a>`
 	: "";
   const desc = icon.description?.trim() || "[No description provided]";
 
@@ -346,7 +364,7 @@ function buildCard(icon) {
 	? `<span class="tag tag-project">Project Files</span>`
 	: "";
   const projectBtn = icon.hasProjectFiles
-	? `<button class="gd-btn btn-pink font-pusab project-btn" style="font-size: 1.4rem; padding: 6px 6px; margin-top: 10px;">Get Project</button>`
+	? `<button class="gd-text-btn gd-text-btn--pink project-btn" style="font-size: 22px; margin-top: 10px;"><span class="gd-pusab">Get Project</span></button>`
 	: "";
 
   card.innerHTML = `
@@ -354,19 +372,19 @@ function buildCard(icon) {
 			<div class="loader-placeholder"></div>
 		</div>
 		<div class="card-info">
-			<p class="card-name font-pusab">${escHtml(icon.iconName)}</p>
-			<p class="card-author font-pusab">by <a href="https://gdbrowser.com/u/${encodeURIComponent(icon.author)}" target="_blank" class="font-golden" style="text-decoration: none;">${escHtml(icon.author)}</a>${collabStr}</p>
-			<p class="card-desc font-helvetica">${escHtml(desc)}</p>
-			<div class="card-tags font-tag">
+			<p class="card-name gd-pusab">${escHtml(icon.iconName)}</p>
+				<p class="card-author"><span class="gd-pusab">by</span> <a href="https://gdbrowser.com/u/${encodeURIComponent(icon.author)}" target="_blank" class="gd-goldfont" data-text="${escHtml(icon.author)}" style="text-decoration: none;">${escHtml(icon.author)}</a>${collabStr}</p>
+			<p class="card-desc gd-chatfont">${escHtml(desc)}</p>
+			<div class="card-tags">
 				<span class="tag ${typeClass}">${escHtml(gamemodeName)}</span>
 				<span class="tag ${formatClass}">${escHtml(icon.formatId)}</span>
 				${projectTag}
-				<div class="dl-count-box font-pusab">
+				<div class="dl-count-box gd-pusab">
 					<img src="assets/downloadsIcon.png" class="dl-icon"> <span class="dl-count-number">${icon.downloads}</span>
 				</div>
 			</div>
 			<div class="btn-container">
-				<button class="gd-btn btn-blue font-pusab download-btn" style="font-size: 1.6rem;">Download</button>
+				<button class="gd-text-btn gd-text-btn--cyan download-btn" style="font-size: 26px;"><span class="gd-pusab">Download</span></button>
 				${projectBtn}
 			</div>
 		</div>

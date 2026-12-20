@@ -1,0 +1,1249 @@
+/* 
+==========================================================================
+GD.css - GD Styled UIs for CSS. Because i got tired of all my websites being inconsistent as fuck. (and you prolly would too)
+
+INDEX
+0. Font face
+1. Variables
+2. Shared stuff
+3. Pusab + goldFont
+4. Main button (circle)
+5. Text button (square)
+6. Profile button
+7. Arrow button
+8. Square (popups/containers)
+9. List dot (garage list buttons)
+10. Toggler
+11. Popup
+12. Overlay icons
+========================================================================== 
+*/
+
+/* 
+==========================================================================
+0. FONT FACE
+========================================================================== 
+*/
+@font-face {
+    font-family: "Pusab";
+    src: url("assets/pusab.woff2") format("woff2"),
+        url("assets/pusab.woff") format("woff"),
+        url("assets/pusab.ttf") format("truetype"),
+        url("assets/pusab.otf") format("opentype");
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* 
+==========================================================================
+1. VARIABLES
+========================================================================== 
+*/
+@property --_scale {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 1;
+}
+
+@property --_stroke-s {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 1;
+}
+
+@property --_deco-s {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 1;
+}
+
+@property --_popup-pad {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 0px;
+}
+
+@property --_popup-gap {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 0px;
+}
+
+@property --_popup-title-pad {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 0px;
+}
+
+@property --_popup-title-top {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 0px;
+}
+
+@property --_popup-title-bottom {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 0px;
+}
+
+@property --_font-f {
+    syntax: "<number>";
+    inherits: false;
+    initial-value: 1;
+}
+
+@property --_font-m {
+    syntax: "<number>";
+    inherits: false;
+    initial-value: 1;
+}
+
+:root {
+    /* 
+    ======================================================================
+    AUTO SCALING
+    ======================================================================
+
+    every stroke / shine / radius / shadow value below is written for each element's base size.
+    elements bigger than the base size just scale like normal.
+    elements smaller however scale with a curve so you dont end up with a minuscule horrible looking shitty ass outline
+    */
+    --gd-auto-scale: 1; /* 1 = on, 0 = off */
+    --gd-small-stroke-curve: 0.5; /* how much outlines shrink on small elements. 1 is fully, 0 is not at all */
+    --gd-small-deco-curve: 0.5; /* same thing but for inner deco, radius and drop shadows */
+    --gd-font-base-size: 24px; /* font size the font outline widths are written for */
+
+    /* 
+    ======================================================================
+    PRESS / RELEASE ANIMATION
+    ======================================================================
+
+    easings were made with (and therefore taken from) https://easingwizard.com/
+    */
+    --gd-press-scale: 1.26;
+    --gd-press-duration: 0.3s;
+    --gd-press-easing: linear(0, 0.532 20.8%, 1 37.8%, 0.877 44.2%, 0.847 47.2%, 0.838 50.1%, 0.846 52.8%, 0.869 55.6%, 1 65.5%, 0.965 69.4%, 0.954 73.1%, 0.961 76.5%, 1 84.5%, 0.992 89.3%, 1);
+    --gd-release-duration: 0.3s;
+    --gd-release-hover-duration: 0s; /* this immitates GD's thing where when you click a button then release it just snaps back to 1x scale */
+    --gd-release-easing: linear(0, 0.532 20.8%, 1 37.8%, 0.877 44.2%, 0.847 47.2%, 0.838 50.1%, 0.846 52.8%, 0.869 55.6%, 1 65.5%, 0.965 69.4%, 0.954 73.1%, 0.961 76.5%, 1 84.5%, 0.992 89.3%, 1);
+
+    /* 
+    ======================================================================
+    PUSAB
+    ====================================================================== 
+    */
+    /* all lengths are in em (the measurement im not talking about anyone) */
+    --gd-pusab-font-family: "Pusab", "Helvetica", Arial, sans-serif;
+    --gd-pusab-fill-colour: #ffffff;
+    --gd-pusab-outline-colour: #000000;
+    --gd-pusab-outline-width: 0.065em;
+    --gd-pusab-shadow-colour: #000000;
+    --gd-pusab-shadow-x: 0.05em;
+    --gd-pusab-shadow-y: 0.07em;
+    --gd-pusab-shadow-blur: 0em;
+    --gd-pusab-shadow-opacity: 0.25;
+
+    /* 
+    ======================================================================
+    GOLDFONT
+    ====================================================================== 
+    */
+    --gd-goldfont-font-family: "Pusab", "Helvetica", Arial, sans-serif;
+    --gd-goldfont-top-colour: #ffae04;
+    --gd-goldfont-bottom-colour: #ffe659;
+    --gd-goldfont-glyph-top: 0.12em;
+    --gd-goldfont-glyph-bottom: 0.82em;
+    --gd-goldfont-outline-colour: #000000;
+    --gd-goldfont-outline-width: 0.065em;
+    --gd-goldfont-shadow-colour: #000000;
+    --gd-goldfont-shadow-x: 0.05em;
+    --gd-goldfont-shadow-y: 0.07em;
+    --gd-goldfont-shadow-blur: 0em;
+    --gd-goldfont-shadow-opacity: 0.25;
+
+    /* 
+    ====================================================================
+    CHATFONT
+    ==================================================================== 
+    */
+    --gd-chatfont-font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --gd-chatfont-colour: #ffffff;
+
+    /* 
+    ======================================================================
+    MAIN BUTTON
+    ====================================================================== 
+    */
+    --gd-main-btn-font-size: 24px;
+    --gd-main-btn-base-font-size: 24px;
+    --gd-main-btn-size: 6em;
+    --gd-main-btn-black-colour: #000000;
+    --gd-main-btn-black-stroke: 7px;
+    --gd-main-btn-white-colour: #ffffff;
+    --gd-main-btn-white-stroke: 6px;
+    --gd-main-btn-shadow-colour: #000000;
+    --gd-main-btn-shadow-x: 4px;
+    --gd-main-btn-shadow-y: 7px;
+    --gd-main-btn-shadow-blur: 0px;
+    --gd-main-btn-shadow-opacity: 0.3;
+    --gd-main-btn-split: 50%;
+    --gd-main-btn-top-angle: 90deg;
+    --gd-main-btn-bottom-angle: 90deg;
+    --gd-main-btn-top-from: #d6ff5a;
+    --gd-main-btn-top-to: #66cc11;
+    --gd-main-btn-bottom-from: #90ff44;
+    --gd-main-btn-bottom-to: #449906;
+
+    /* 
+    ======================================================================
+    LIST DOT
+    ====================================================================== 
+    */
+    --gd-list-dot-font-size: 12px;
+    --gd-list-dot-base-font-size: 12px;
+    --gd-list-dot-size: 6em;
+    --gd-list-dot-black-colour: #000000;
+    --gd-list-dot-black-stroke: 5px;
+    --gd-list-dot-shadow-colour: #000000;
+    --gd-list-dot-shadow-x: 3px;
+    --gd-list-dot-shadow-y: 5px;
+    --gd-list-dot-shadow-blur: 0px;
+    --gd-list-dot-shadow-opacity: 0.3;
+    --gd-list-dot-split: 50%;
+    --gd-list-dot-top-angle: 90deg;
+    --gd-list-dot-bottom-angle: 90deg;
+    --gd-list-dot-top-from: #949494;
+    --gd-list-dot-top-to: #5f5f5f;
+    --gd-list-dot-bottom-from: #7e7e7e;
+    --gd-list-dot-bottom-to: #4a4a4a;
+
+    /* 
+    ======================================================================
+    POPUP
+    ====================================================================== 
+    */
+    --gd-popup-width: auto;
+    --gd-popup-height: min(80dvh, 92vw);
+    --gd-popup-aspect-ratio: 1;
+    --gd-popup-backdrop-colour: #000000;
+    --gd-popup-backdrop-opacity: calc(105 / 255);
+    --gd-popup-duration: 0.5s;
+    --gd-popup-easing: linear(0, 0.008 0.8%, 0.032 1.7%, 0.136 3.7%, 0.704 10.9%, 0.923 14.3%, 1.061 17.6%, 1.104 19.3%, 1.13 21.1%, 1.142 23.3%, 1.134 25.7%, 1.016 37.1%, 0.994 40.6%, 0.982 44.3%, 0.981 49.2%, 1.002 67%, 1);
+    --gd-popup-title-font-size: 42px;
+    --gd-popup-close-font-size: 14px;
+    --gd-popup-padding: 3em;
+    --gd-popup-gap: 2.5em;
+    --gd-popup-title-padding: calc(var(--gd-popup-close-font-size) * 5.4);
+    --gd-popup-title-padding-top: 1em;
+    --gd-popup-title-padding-bottom: 0em;
+
+    /* 
+    ======================================================================
+    TOGGLER
+    ====================================================================== 
+    */
+    --gd-toggler-font-size: 24px;
+    --gd-toggler-box-size: 2em;
+    --gd-toggler-gap: 0.3em;
+    --gd-toggler-off-sprite: url("assets/GJ_checkOff_001.png");
+    --gd-toggler-on-sprite: url("assets/GJ_checkOn_001.png");
+
+    /* 
+    ======================================================================
+    TEXT BUTTON
+    ====================================================================== 
+    */
+    --gd-text-btn-font-size: 48px;
+    --gd-text-btn-base-font-size: 48px;
+    --gd-text-btn-padding-x: 0.6em;
+    --gd-text-btn-padding-y: 0.2em;
+    --gd-text-btn-radius: 8px;
+    --gd-text-btn-black-colour: #000000;
+    --gd-text-btn-black-stroke: 4px;
+    --gd-text-btn-white-colour: #ffffff;
+    --gd-text-btn-white-stroke: 4px;
+    --gd-text-btn-bevel-size: 5px; /* width of the inner stroke (the highlight + shadow thingy) */
+    --gd-text-btn-fill-colour: #7ade2d;
+    --gd-text-btn-highlight-colour: #c6f249;
+    --gd-text-btn-shadow-colour: #49851b;
+
+    /* 
+    ======================================================================
+    PROFILE BUTTON
+    ====================================================================== 
+    */
+    --gd-profile-btn-font-size: 32px;
+    --gd-profile-btn-base-font-size: 32px;
+    --gd-profile-btn-size: 5em;
+    --gd-profile-btn-radius: 32px;
+    --gd-profile-btn-black-colour: #000000;
+    --gd-profile-btn-black-stroke: 9px;
+    --gd-profile-btn-white-colour: #ffffff;
+    --gd-profile-btn-white-stroke: 5px;
+    --gd-profile-btn-highlight-size: 8px;
+    --gd-profile-btn-shadow-size: 8px;
+    --gd-profile-btn-drop-shadow-colour: #000000;
+    --gd-profile-btn-drop-shadow-x: 8px;
+    --gd-profile-btn-drop-shadow-y: 5px;
+    --gd-profile-btn-drop-shadow-blur: 0px;
+    --gd-profile-btn-drop-shadow-opacity: 0.3;
+    --gd-profile-btn-fill-top-colour: #009cff;
+    --gd-profile-btn-fill-bottom-colour: #0078ff;
+    --gd-profile-btn-highlight-colour: #00cdff;
+    --gd-profile-btn-shadow-colour: #005cff;
+
+    /* 
+    ======================================================================
+    ARROW BUTTON
+    ====================================================================== 
+    */
+    --gd-arrow-btn-size: 224;
+    --gd-arrow-btn-base-size: 224;
+    --gd-arrow-btn-corner-radius: 0;
+    --gd-arrow-btn-black-colour: #000000;
+    --gd-arrow-btn-black-stroke: 6.5;
+    --gd-arrow-btn-white-colour: #ffffff;
+    --gd-arrow-btn-white-stroke: 4.5;
+    --gd-arrow-btn-shadow-colour: #000000;
+    --gd-arrow-btn-shadow-x: 5;
+    --gd-arrow-btn-shadow-y: 9;
+    --gd-arrow-btn-shadow-blur: 0;
+    --gd-arrow-btn-shadow-opacity: 0.3;
+    --gd-arrow-btn-top-from: #c5fa54;
+    --gd-arrow-btn-top-to: #7ed720;
+    --gd-arrow-btn-bottom-from: #89f036;
+    --gd-arrow-btn-bottom-to: #55b316;
+    --gd-arrow-btn-inner-shadow-colour: #396a14;
+    --gd-arrow-btn-inner-shadow-size: 9;
+    --gd-arrow-btn-bounds-left: 29;
+    --gd-arrow-btn-bounds-right: 71;
+    --gd-arrow-btn-bounds-top: 26;
+    --gd-arrow-btn-bounds-bottom: 74;
+
+    /* 
+    ======================================================================
+    SQUARE
+    ====================================================================== 
+    */
+    --gd-square-font-size: 16px;
+    --gd-square-base-font-size: 16px;
+    --gd-square-padding: 1em;
+    --gd-square-radius: 10px;
+    --gd-square-black-colour: #000000;
+    --gd-square-black-stroke: 4px;
+    --gd-square-white-colour: #ffffff;
+    --gd-square-white-stroke: 3px;
+    --gd-square-highlight-size: 5px;
+    --gd-square-shadow-size: 5px;
+    --gd-square-drop-shadow-colour: #000000;
+    --gd-square-drop-shadow-x: 0px;
+    --gd-square-drop-shadow-y: 3px;
+    --gd-square-drop-shadow-blur: 0px;
+    --gd-square-drop-shadow-opacity: 0; /* #killed */
+    --gd-square-fill-colour: #995533;
+    --gd-square-highlight-colour: #ffaa55;
+    --gd-square-shadow-colour: #553311;
+
+    /* 
+    ======================================================================
+    OVERLAY ICONS
+    ====================================================================== 
+    */
+    --gd-icon-size: 70%; /* size inside the button */
+    --gd-icon-outline-colour: #000000;
+    --gd-icon-unit: 1; /* only for the gold highlight / shadow offsets (which i wouldnt recommend using. just make ur own sprites... but if u want it it's there lol) */
+    --gd-icon-outline-width: 5px; /* in px, at the base size of the button it sits in */
+    --gd-icon-shadow-colour: #000000;
+    --gd-icon-shadow-x: 3; /* % of the button size */
+    --gd-icon-shadow-y: 4;
+    --gd-icon-shadow-blur: 0;
+    --gd-icon-shadow-opacity: 0.3;
+    --gd-icon-white-fill-colour: #ffffff;
+    --gd-icon-gold-from-colour: #ffe841; /* diagonal gradient, top left to bottom right */
+    --gd-icon-gold-to-colour: #c78a00;
+    --gd-icon-gold-highlight-colour: #fff5bd;
+    --gd-icon-gold-highlight-x: 0;
+    --gd-icon-gold-highlight-y: 9;
+    --gd-icon-gold-shadow-colour: #6a4801;
+    --gd-icon-gold-shadow-x: 0;
+    --gd-icon-gold-shadow-y: 9;
+    --gd-overlay-text-size: 34; /* % of the button size, for text overlays */
+}
+
+/* 
+==========================================================================
+2. SHARED
+========================================================================== 
+*/
+
+/* auto scaling bs */
+.gd-main-btn,
+.gd-text-btn,
+.gd-profile-btn,
+.gd-arrow-btn,
+.gd-list-dot,
+.gd-popup,
+.gd-square {
+    --_stroke-s: calc(1 + (max(var(--_scale), pow(var(--_scale), var(--gd-small-stroke-curve))) - 1) * var(--gd-auto-scale));
+    --_deco-s: calc(1 + (max(var(--_scale), pow(var(--_scale), var(--gd-small-deco-curve))) - 1) * var(--gd-auto-scale));
+}
+
+/* ---------- ANIMATIONS ---------- */
+.gd-pressable,
+.gd-main-btn,
+.gd-text-btn,
+.gd-profile-btn,
+.gd-arrow-btn,
+.gd-list-dot {
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    scale: 1;
+    transition: scale var(--gd-release-duration) var(--gd-release-easing);
+}
+
+:where(span, a, label, i, b).gd-pressable {
+    display: inline-block;
+}
+
+.gd-pressable:hover,
+.gd-main-btn:hover,
+.gd-text-btn:hover,
+.gd-profile-btn:hover,
+.gd-arrow-btn:hover,
+.gd-list-dot:hover {
+    transition-duration: var(--gd-release-hover-duration);
+}
+
+.gd-pressable:active,
+.gd-main-btn:active,
+.gd-text-btn:active,
+.gd-profile-btn:active,
+.gd-arrow-btn:active,
+.gd-list-dot:active {
+    scale: var(--gd-press-scale);
+    transition-duration: var(--gd-press-duration);
+    transition-timing-function: var(--gd-press-easing);
+}
+
+.gd-main-btn,
+.gd-text-btn,
+.gd-profile-btn,
+.gd-arrow-btn,
+.gd-list-dot {
+    position: relative;
+    display: inline-block;
+    isolation: isolate;
+    vertical-align: middle;
+    appearance: none;
+    border: 0;
+    margin: 0;
+    padding: 0;
+    background: none;
+    font: inherit;
+    color: inherit;
+}
+
+/* ---------- OVERLAY ---------- */
+/* this is like. the CCNode that goes on the basedbuttonsprite. basically ToT */
+.gd-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+    container-type: size;
+}
+
+.gd-overlay>img,
+.gd-overlay>svg {
+    display: block;
+    width: var(--gd-icon-size);
+    height: auto;
+    max-height: 100%;
+}
+
+/* text version */
+.gd-overlay-text {
+    font-size: calc(var(--gd-overlay-text-size) * 1cqmin);
+    line-height: 1;
+}
+
+/* 
+==========================================================================
+3. PUSAB + GOLDFONT
+========================================================================== 
+*/
+
+/* this is this crazy bc a normal ass stroke is gonna look SHIT and i want ACCURACY. */
+.gd-pusab,
+.gd-goldfont {
+    --_font-f: tan(atan2(1em, var(--gd-font-base-size)));
+    --_font-m: calc(1 + (max(1, pow(var(--_font-f), calc(var(--gd-small-stroke-curve) - 1))) - 1) * var(--gd-auto-scale));
+    text-shadow: var(--_outline-width) 0 0 var(--_outline-colour),
+        calc(var(--_outline-width) * 0.866) calc(var(--_outline-width) * 0.5) 0 var(--_outline-colour),
+        calc(var(--_outline-width) * 0.5) calc(var(--_outline-width) * 0.866) 0 var(--_outline-colour),
+        0 var(--_outline-width) 0 var(--_outline-colour),
+        calc(var(--_outline-width) * -0.5) calc(var(--_outline-width) * 0.866) 0 var(--_outline-colour),
+        calc(var(--_outline-width) * -0.866) calc(var(--_outline-width) * 0.5) 0 var(--_outline-colour),
+        calc(var(--_outline-width) * -1) 0 0 var(--_outline-colour),
+        calc(var(--_outline-width) * -0.866) calc(var(--_outline-width) * -0.5) 0 var(--_outline-colour),
+        calc(var(--_outline-width) * -0.5) calc(var(--_outline-width) * -0.866) 0 var(--_outline-colour),
+        0 calc(var(--_outline-width) * -1) 0 var(--_outline-colour),
+        calc(var(--_outline-width) * 0.5) calc(var(--_outline-width) * -0.866) 0 var(--_outline-colour),
+        calc(var(--_outline-width) * 0.866) calc(var(--_outline-width) * -0.5) 0 var(--_outline-colour);
+}
+
+/* ---------- PUSAB ---------- */
+.gd-pusab {
+    --_outline-width: calc(var(--gd-pusab-outline-width) * var(--_font-m));
+    --_outline-colour: var(--gd-pusab-outline-colour);
+    display: inline-block;
+    font-family: var(--gd-pusab-font-family);
+    font-weight: normal;
+    color: var(--gd-pusab-fill-colour);
+    filter: drop-shadow(var(--gd-pusab-shadow-x) var(--gd-pusab-shadow-y) var(--gd-pusab-shadow-blur) color-mix(in srgb, var(--gd-pusab-shadow-colour) calc(var(--gd-pusab-shadow-opacity) * 100%), transparent));
+}
+
+/* ---------- GOLDFONT ---------- */
+.gd-goldfont {
+    --_outline-width: calc(var(--gd-goldfont-outline-width) * var(--_font-m));
+    --_outline-colour: var(--gd-goldfont-outline-colour);
+    position: relative;
+    display: inline-block;
+    font-family: var(--gd-goldfont-font-family);
+    font-weight: normal;
+    line-height: 1;
+    color: var(--gd-goldfont-outline-colour);
+    filter: drop-shadow(var(--gd-goldfont-shadow-x) var(--gd-goldfont-shadow-y) var(--gd-goldfont-shadow-blur) color-mix(in srgb, var(--gd-goldfont-shadow-colour) calc(var(--gd-goldfont-shadow-opacity) * 100%), transparent));
+}
+
+.gd-goldfont::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    padding: inherit;
+    color: transparent;
+    text-shadow: none;
+    background-image: linear-gradient(to bottom,
+            var(--gd-goldfont-top-colour) calc(var(--gd-goldfont-glyph-top) + (1lh - 1em) / 2),
+            var(--gd-goldfont-bottom-colour) calc(var(--gd-goldfont-glyph-bottom) + (1lh - 1em) / 2));
+    background-size: 100% 1lh;
+    background-origin: content-box;
+    background-repeat: repeat-y;
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+
+/* ---------- CHATFONT ---------- */
+.gd-chatfont {
+    font-family: var(--gd-chatfont-font-family);
+    font-weight: normal;
+    color: var(--gd-chatfont-colour);
+    text-shadow: none;
+}
+
+/* 
+==========================================================================
+4. MAIN BUTTON
+========================================================================== 
+*/
+.gd-main-btn {
+    --_scale: tan(atan2(1em, var(--gd-main-btn-base-font-size)));
+    --_size: var(--gd-main-btn-size);
+    --_black: calc(var(--gd-main-btn-black-stroke) * var(--_stroke-s));
+    --_white: calc(var(--gd-main-btn-white-stroke) * var(--_stroke-s));
+    --_outer-width: calc(var(--_black) + var(--_white));
+    --_drop-shadow-colour: color-mix(in srgb, var(--gd-main-btn-shadow-colour)calc(var(--gd-main-btn-shadow-opacity) * 100%),
+            transparent);
+    font-size: var(--gd-main-btn-font-size);
+    width: var(--_size);
+    height: var(--_size);
+    border-radius: 50%;
+    background: linear-gradient(var(--gd-main-btn-top-angle),
+            var(--gd-main-btn-top-from),
+            var(--gd-main-btn-top-to)) top / 100% var(--gd-main-btn-split) no-repeat,
+        linear-gradient(var(--gd-main-btn-bottom-angle),
+            var(--gd-main-btn-bottom-from),
+            var(--gd-main-btn-bottom-to)) bottom / 100% calc(100% - var(--gd-main-btn-split)) no-repeat;
+    box-shadow: 0 0 0 var(--_black) var(--gd-main-btn-black-colour),
+        0 0 0 var(--_outer-width) var(--gd-main-btn-white-colour),
+        calc(var(--gd-main-btn-shadow-x) * var(--_deco-s)) calc(var(--gd-main-btn-shadow-y) * var(--_deco-s)) calc(var(--gd-main-btn-shadow-blur) * var(--_deco-s)) var(--_outer-width) var(--_drop-shadow-colour);
+}
+
+/* ---------- COLOUR VARIANTS ---------- */
+/* green is the default colour */
+.gd-main-btn--green {
+    --gd-main-btn-top-from: #d6ff5a;
+    --gd-main-btn-top-to: #66cc11;
+    --gd-main-btn-bottom-from: #90ff44;
+    --gd-main-btn-bottom-to: #449906;
+}
+
+.gd-main-btn--gray {
+    --gd-main-btn-top-from: #dedee0;
+    --gd-main-btn-top-to: #979997;
+    --gd-main-btn-bottom-from: #caccca;
+    --gd-main-btn-bottom-to: #747472;
+}
+
+.gd-main-btn--dark-purple {
+    --gd-main-btn-top-from: #41384b;
+    --gd-main-btn-top-to: #2f2937;
+    --gd-main-btn-bottom-from: #393142;
+    --gd-main-btn-bottom-to: #221e28;
+}
+
+.gd-main-btn--dark-blue {
+    --gd-main-btn-top-from: #2a4559;
+    --gd-main-btn-top-to: #1f3441;
+    --gd-main-btn-bottom-from: #253d4e;
+    --gd-main-btn-bottom-to: #17272f;
+}
+
+.gd-main-btn--blue {
+    --gd-main-btn-top-from: #1af1f8;
+    --gd-main-btn-top-to: #0ab4ff;
+    --gd-main-btn-bottom-from: #23dbfa;
+    --gd-main-btn-bottom-to: #0078fa;
+}
+
+.gd-main-btn--cyan {
+    --gd-main-btn-top-from: #4ffbf7;
+    --gd-main-btn-top-to: #14d5ea;
+    --gd-main-btn-bottom-from: #45f8f5;
+    --gd-main-btn-bottom-to: #0ba1bf;
+}
+
+.gd-main-btn--pink {
+    --gd-main-btn-top-from: #faccfc;
+    --gd-main-btn-top-to: #ff71ff;
+    --gd-main-btn-bottom-from: #fbb1ff;
+    --gd-main-btn-bottom-to: #fb58ff;
+}
+
+.gd-main-btn--red {
+    --gd-main-btn-top-from: #ff5a5a;
+    --gd-main-btn-top-to: #cc1111;
+    --gd-main-btn-bottom-from: #ff4444;
+    --gd-main-btn-bottom-to: #990606;
+}
+
+/* 
+==========================================================================
+5. TEXT BUTTON
+========================================================================== 
+*/
+.gd-text-btn {
+    --_scale: tan(atan2(1em, var(--gd-text-btn-base-font-size)));
+    --_black: calc(var(--gd-text-btn-black-stroke) * var(--_stroke-s));
+    --_white: calc(var(--gd-text-btn-white-stroke) * var(--_stroke-s));
+    --_outer-width: calc(var(--_black) + var(--_white));
+    font-size: var(--gd-text-btn-font-size);
+    padding: var(--gd-text-btn-padding-y) var(--gd-text-btn-padding-x);
+    border-radius: calc(var(--gd-text-btn-radius) * var(--_deco-s));
+    line-height: 1;
+    text-align: center;
+    background: var(--gd-text-btn-fill-colour);
+    border-style: solid;
+    border-width: calc(var(--gd-text-btn-bevel-size) * var(--_deco-s));
+    border-color: var(--gd-text-btn-highlight-colour) var(--gd-text-btn-shadow-colour) var(--gd-text-btn-shadow-colour) var(--gd-text-btn-highlight-colour);
+    box-shadow: 0 0 0 var(--_black) var(--gd-text-btn-black-colour),
+        0 0 0 var(--_outer-width) var(--gd-text-btn-white-colour);
+}
+
+/* ---------- COLOUR VARIANTS ---------- */
+.gd-text-btn--green {
+    --gd-text-btn-fill-colour: #7ade2d;
+    --gd-text-btn-highlight-colour: #c6f249;
+    --gd-text-btn-shadow-colour: #49851b;
+}
+
+.gd-text-btn--cyan {
+    --gd-text-btn-fill-colour: #24e5e4;
+    --gd-text-btn-highlight-colour: #47ffd9;
+    --gd-text-btn-shadow-colour: #158988;
+}
+
+.gd-text-btn--pink {
+    --gd-text-btn-fill-colour: #ff94ff;
+    --gd-text-btn-highlight-colour: #fdc3ff;
+    --gd-text-btn-shadow-colour: #a758e3;
+}
+
+.gd-text-btn--gray {
+    --gd-text-btn-fill-colour: #9a9a9a;
+    --gd-text-btn-highlight-colour: #c7c7c7;
+    --gd-text-btn-shadow-colour: #5c5c5c;
+}
+
+.gd-text-btn--gray-2 {
+    --gd-text-btn-fill-colour: #737d97;
+    --gd-text-btn-highlight-colour: #9ba8bb;
+    --gd-text-btn-shadow-colour: #454b5a;
+}
+
+.gd-text-btn--red {
+    --gd-text-btn-fill-colour: #de2d30;
+    --gd-text-btn-highlight-colour: #f24980;
+    --gd-text-btn-shadow-colour: #851b1d;
+}
+
+/* 
+==========================================================================
+6. PROFILE BUTTON
+========================================================================== 
+*/
+.gd-profile-btn {
+    --_scale: tan(atan2(1em, var(--gd-profile-btn-base-font-size)));
+    --_size: var(--gd-profile-btn-size);
+    --_black: calc(var(--gd-profile-btn-black-stroke) * var(--_stroke-s));
+    --_white: calc(var(--gd-profile-btn-white-stroke) * var(--_stroke-s));
+    --_outer-width: calc(var(--_black) + var(--_white));
+    --_drop-shadow-colour: color-mix(in srgb,
+            var(--gd-profile-btn-drop-shadow-colour) calc(var(--gd-profile-btn-drop-shadow-opacity) * 100%),
+            transparent);
+    font-size: var(--gd-profile-btn-font-size);
+    width: var(--_size);
+    height: var(--_size);
+    border-radius: calc(var(--gd-profile-btn-radius) * var(--_deco-s));
+    background: linear-gradient(to bottom,
+            var(--gd-profile-btn-fill-top-colour),
+            var(--gd-profile-btn-fill-bottom-colour));
+    box-shadow:
+        inset 0 calc(var(--gd-profile-btn-highlight-size) * var(--_deco-s)) 0 0 var(--gd-profile-btn-highlight-colour),
+        inset 0 calc(var(--gd-profile-btn-shadow-size) * var(--_deco-s) * -1) 0 0 var(--gd-profile-btn-shadow-colour),
+        0 0 0 var(--_black) var(--gd-profile-btn-black-colour),
+        0 0 0 var(--_outer-width) var(--gd-profile-btn-white-colour),
+        calc(var(--gd-profile-btn-drop-shadow-x) * var(--_deco-s)) calc(var(--gd-profile-btn-drop-shadow-y) * var(--_deco-s)) calc(var(--gd-profile-btn-drop-shadow-blur) * var(--_deco-s)) var(--_outer-width) var(--_drop-shadow-colour);
+}
+
+/* ---------- COLOUR VARIANTS ---------- */
+.gd-profile-btn--blue {
+    --gd-profile-btn-fill-top-colour: #009cff;
+    --gd-profile-btn-fill-bottom-colour: #0078ff;
+    --gd-profile-btn-highlight-colour: #00cdff;
+    --gd-profile-btn-shadow-colour: #005cff;
+}
+
+.gd-profile-btn--gray {
+    --gd-profile-btn-fill-top-colour: #aeaeae;
+    --gd-profile-btn-fill-bottom-colour: #696969;
+    --gd-profile-btn-highlight-colour: #ffffff;
+    --gd-profile-btn-shadow-colour: #4e4e4e;
+}
+
+.gd-profile-btn--purple {
+    --gd-profile-btn-fill-top-colour: #c34cff;
+    --gd-profile-btn-fill-bottom-colour: #aa06ff;
+    --gd-profile-btn-highlight-colour: #e5a8ff;
+    --gd-profile-btn-shadow-colour: #870afd;
+}
+
+/* 
+==========================================================================
+7. ARROW BUTTON
+========================================================================== 
+*/
+
+.gd-arrow-btn {
+    --_scale: calc(var(--gd-arrow-btn-size) / var(--gd-arrow-btn-base-size));
+    --_units-per-pixel: calc(100 / var(--gd-arrow-btn-size));
+    --_r: calc(var(--gd-arrow-btn-corner-radius) * var(--_deco-s));
+    --_black: calc(var(--gd-arrow-btn-black-stroke) * var(--_stroke-s));
+    --_white: calc(var(--gd-arrow-btn-white-stroke) * var(--_stroke-s));
+    --_k: calc(var(--gd-arrow-btn-size) / 100 * 1px);
+    --_pad: calc((var(--_r) + var(--_black) + var(--_white)) * 1px);
+    --_vis-w: calc((var(--gd-arrow-btn-bounds-right) - var(--gd-arrow-btn-bounds-left)) * var(--_k) + var(--_pad) * 2);
+    --_vis-h: calc((var(--gd-arrow-btn-bounds-bottom) - var(--gd-arrow-btn-bounds-top)) * var(--_k) + var(--_pad) * 2);
+    --_cx: calc((var(--gd-arrow-btn-bounds-left) + var(--gd-arrow-btn-bounds-right)) / 2 * var(--_k));
+    --_cy: calc((var(--gd-arrow-btn-bounds-top) + var(--gd-arrow-btn-bounds-bottom)) / 2 * var(--_k));
+    --_w: var(--_vis-w);
+    --_h: var(--_vis-h);
+    --_dir: none;
+    width: var(--_w);
+    height: var(--_h);
+}
+
+/* ---------- DIRECTIONS ---------- */
+.gd-arrow-btn--right {
+    --_dir: scaleX(-1);
+}
+
+.gd-arrow-btn--up {
+    --_dir: rotate(90deg);
+    --_w: var(--_vis-h);
+    --_h: var(--_vis-w);
+}
+
+.gd-arrow-btn--down {
+    --_dir: scaleY(-1) rotate(90deg);
+    --_w: var(--_vis-h);
+    --_h: var(--_vis-w);
+}
+
+.gd-arrow-btn>svg {
+    position: absolute;
+    left: calc(var(--_w) / 2 - var(--_cx));
+    top: calc(var(--_h) / 2 - var(--_cy));
+    display: block;
+    width: calc(var(--gd-arrow-btn-size) * 1px);
+    height: calc(var(--gd-arrow-btn-size) * 1px);
+    overflow: visible;
+    transform-origin: var(--_cx) var(--_cy);
+    transform: var(--_dir);
+    filter: drop-shadow(calc(var(--gd-arrow-btn-shadow-x) * var(--_deco-s) * 1px) calc(var(--gd-arrow-btn-shadow-y) * var(--_deco-s) * 1px) calc(var(--gd-arrow-btn-shadow-blur) * var(--_deco-s) * 1px) color-mix(in srgb,
+                var(--gd-arrow-btn-shadow-colour) calc(var(--gd-arrow-btn-shadow-opacity) * 100%),
+                transparent));
+}
+
+.gd-arrow-btn__white,
+.gd-arrow-btn__black,
+.gd-arrow-btn__fill,
+.gd-arrow-btn__inner-shadow,
+.gd-arrow-btn__mask-shape {
+    stroke-linejoin: round;
+}
+
+.gd-arrow-btn__white {
+    fill: var(--gd-arrow-btn-white-colour);
+    stroke: var(--gd-arrow-btn-white-colour);
+    stroke-width: calc((var(--_r) + var(--_black) + var(--_white)) * 2 * var(--_units-per-pixel) * 1px);
+}
+
+.gd-arrow-btn__black {
+    fill: var(--gd-arrow-btn-black-colour);
+    stroke: var(--gd-arrow-btn-black-colour);
+    stroke-width: calc((var(--_r) + var(--_black)) * 2 * var(--_units-per-pixel) * 1px);
+}
+
+.gd-arrow-btn__fill {
+    stroke-width: calc(var(--_r) * 2 * var(--_units-per-pixel) * 1px);
+}
+
+.gd-arrow-btn__fill--lifted {
+    transform: translateY(calc(var(--gd-arrow-btn-inner-shadow-size) * var(--_deco-s) * var(--_units-per-pixel) * -1px));
+}
+
+.gd-arrow-btn__inner-shadow {
+    fill: var(--gd-arrow-btn-inner-shadow-colour);
+    stroke: var(--gd-arrow-btn-inner-shadow-colour);
+    stroke-width: calc(var(--_r) * 2 * var(--_units-per-pixel) * 1px);
+}
+
+.gd-arrow-btn__mask-shape {
+    fill: #fff;
+    stroke: #fff;
+    stroke-width: calc(var(--_r) * 2 * var(--_units-per-pixel) * 1px);
+}
+
+.gd-arrow-btn__stop-top-from {
+    stop-color: var(--gd-arrow-btn-top-from);
+}
+
+.gd-arrow-btn__stop-top-to {
+    stop-color: var(--gd-arrow-btn-top-to);
+}
+
+.gd-arrow-btn__stop-bottom-from {
+    stop-color: var(--gd-arrow-btn-bottom-from);
+}
+
+.gd-arrow-btn__stop-bottom-to {
+    stop-color: var(--gd-arrow-btn-bottom-to);
+}
+
+/* ---------- COLOUR VARIANTS ---------- */
+.gd-arrow-btn--green {
+    --gd-arrow-btn-top-from: #c5fa54;
+    --gd-arrow-btn-top-to: #7ed720;
+    --gd-arrow-btn-bottom-from: #89f036;
+    --gd-arrow-btn-bottom-to: #55b316;
+    --gd-arrow-btn-inner-shadow-colour: #396a14;
+}
+
+.gd-arrow-btn--pink {
+    --gd-arrow-btn-top-from: #ffc8ff;
+    --gd-arrow-btn-top-to: #ff91ff;
+    --gd-arrow-btn-bottom-from: #ffa3ff;
+    --gd-arrow-btn-bottom-to: #ea6eff;
+    --gd-arrow-btn-inner-shadow-colour: #8646b8;
+}
+
+.gd-arrow-btn--cyan {
+    --gd-arrow-btn-top-from: #53ffe9;
+    --gd-arrow-btn-top-to: #18e3d4;
+    --gd-arrow-btn-bottom-from: #2cf8f5;
+    --gd-arrow-btn-bottom-to: #0db7bb;
+    --gd-arrow-btn-inner-shadow-colour: #106f6f;
+}
+
+/* ==========================================================================
+8. SQUARE
+========================================================================== */
+.gd-square,
+.gd-popup {
+    --_scale: tan(atan2(1em, var(--gd-square-base-font-size)));
+    --_black: calc(var(--gd-square-black-stroke) * var(--_stroke-s));
+    --_white: calc(var(--gd-square-white-stroke) * var(--_stroke-s));
+    --_outer-width: calc(var(--_black) + var(--_white));
+    font-size: var(--gd-square-font-size);
+    position: relative;
+    box-sizing: border-box;
+    padding: var(--gd-square-padding);
+    border-radius: calc(var(--gd-square-radius) * var(--_deco-s));
+    background: var(--gd-square-fill-colour);
+    box-shadow: inset 0 calc(var(--gd-square-highlight-size) * var(--_deco-s)) 0 0 var(--gd-square-highlight-colour),
+        inset 0 calc(var(--gd-square-shadow-size) * var(--_deco-s) * -1) 0 0 var(--gd-square-shadow-colour),
+        0 0 0 var(--_black) var(--gd-square-black-colour),
+        0 0 0 var(--_outer-width) var(--gd-square-white-colour),
+        calc(var(--gd-square-drop-shadow-x) * var(--_deco-s)) calc(var(--gd-square-drop-shadow-y) * var(--_deco-s)) calc(var(--gd-square-drop-shadow-blur) * var(--_deco-s)) var(--_outer-width) color-mix(in srgb,
+            var(--gd-square-drop-shadow-colour) calc(var(--gd-square-drop-shadow-opacity) * 100%),
+            transparent);
+}
+
+/* ---------- COLOUR VARIANTS ---------- */
+.gd-square--brown {
+    --gd-square-fill-colour: #995533;
+    --gd-square-highlight-colour: #ffaa55;
+    --gd-square-shadow-colour: #553311;
+}
+
+.gd-square--blue {
+    --gd-square-fill-colour: #334499;
+    --gd-square-highlight-colour: #5655ff;
+    --gd-square-shadow-colour: #111155;
+}
+
+.gd-square--green {
+    --gd-square-fill-colour: #25a745;
+    --gd-square-highlight-colour: #55ff9d;
+    --gd-square-shadow-colour: #075e2b;
+}
+
+.gd-square--purple {
+    --gd-square-fill-colour: #502d7b;
+    --gd-square-highlight-colour: #9c4bce;
+    --gd-square-shadow-colour: #2d0d41;
+}
+
+.gd-square--dark-gray {
+    --gd-square-fill-colour: #545454;
+    --gd-square-highlight-colour: #8c8c8c;
+    --gd-square-shadow-colour: #272727;
+}
+
+.gd-square--gray {
+    --gd-square-fill-colour: #c8c8c8;
+    --gd-square-highlight-colour: #ffffff;
+    --gd-square-shadow-colour: #646464;
+}
+
+/* 
+==========================================================================
+9. LIST DOT
+========================================================================== 
+*/
+
+/* so this is meant to be the list button thingy u see on the garag */
+.gd-list-dot {
+    --_scale: tan(atan2(1em, var(--gd-list-dot-base-font-size)));
+    --_black: calc(var(--gd-list-dot-black-stroke) * var(--_stroke-s));
+    --_drop-shadow-colour: color-mix(in srgb,
+            var(--gd-list-dot-shadow-colour) calc(var(--gd-list-dot-shadow-opacity) * 100%),
+            transparent);
+    font-size: var(--gd-list-dot-font-size);
+    width: var(--gd-list-dot-size);
+    height: var(--gd-list-dot-size);
+    border-radius: 50%;
+    background: linear-gradient(var(--gd-list-dot-top-angle),
+            var(--gd-list-dot-top-from),
+            var(--gd-list-dot-top-to)) top / 100% var(--gd-list-dot-split) no-repeat,
+        linear-gradient(var(--gd-list-dot-bottom-angle),
+            var(--gd-list-dot-bottom-from),
+            var(--gd-list-dot-bottom-to)) bottom / 100% calc(100% - var(--gd-list-dot-split)) no-repeat;
+    box-shadow: 0 0 0 var(--_black) var(--gd-list-dot-black-colour),
+        calc(var(--gd-list-dot-shadow-x) * var(--_deco-s)) calc(var(--gd-list-dot-shadow-y) * var(--_deco-s)) calc(var(--gd-list-dot-shadow-blur) * var(--_deco-s)) var(--_black) var(--_drop-shadow-colour);
+}
+
+/* ---------- COLOUR VARIANTS ---------- */
+.gd-list-dot--gray {
+    --gd-list-dot-top-from: #949494;
+    --gd-list-dot-top-to: #5f5f5f;
+    --gd-list-dot-bottom-from: #7e7e7e;
+    --gd-list-dot-bottom-to: #4a4a4a;
+}
+
+.gd-list-dot--blue {
+    --gd-list-dot-top-from: #66ffee;
+    --gd-list-dot-top-to: #11ccdd;
+    --gd-list-dot-bottom-from: #33ffff;
+    --gd-list-dot-bottom-to: #0099aa;
+}
+
+/* 
+==========================================================================
+10. TOGGLER
+========================================================================== 
+*/
+.gd-toggler {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--gd-toggler-gap);
+    font-size: var(--gd-toggler-font-size);
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.gd-toggler>input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.gd-toggler__box {
+    position: relative;
+    flex: none;
+    display: block;
+    width: var(--gd-toggler-box-size);
+    aspect-ratio: 140 / 138;
+    scale: 1;
+    transition: scale var(--gd-release-duration) var(--gd-release-easing);
+}
+
+.gd-toggler__box::before,
+.gd-toggler__box::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+.gd-toggler__box::before {
+    background-image: var(--gd-toggler-off-sprite);
+}
+
+.gd-toggler__box::after {
+    background-image: var(--gd-toggler-on-sprite);
+    opacity: 0;
+}
+
+.gd-toggler>input:checked+.gd-toggler__box::before {
+    opacity: 0;
+}
+
+.gd-toggler>input:checked+.gd-toggler__box::after {
+    opacity: 1;
+}
+
+.gd-toggler:hover .gd-toggler__box {
+    transition-duration: var(--gd-release-hover-duration);
+}
+
+.gd-toggler:active .gd-toggler__box {
+    scale: var(--gd-press-scale);
+    transition-duration: var(--gd-press-duration);
+    transition-timing-function: var(--gd-press-easing);
+}
+
+.gd-toggler>input:focus-visible+.gd-toggler__box {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+    border-radius: 12%;
+}
+
+/*
+==========================================================================
+11. POPUP
+========================================================================== 
+*/
+
+.gd-popup {
+    --_popup-pad: var(--gd-popup-padding);
+    --_popup-gap: var(--gd-popup-gap);
+    --_popup-title-pad: var(--gd-popup-title-padding);
+    --_popup-title-top: var(--gd-popup-title-padding-top);
+    --_popup-title-bottom: var(--gd-popup-title-padding-bottom);
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: var(--gd-popup-width);
+    height: var(--gd-popup-height);
+    aspect-ratio: var(--gd-popup-aspect-ratio);
+    max-width: none;
+    max-height: none;
+    overflow: visible;
+    border: 0;
+    padding: 0;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+}
+
+.gd-popup:not([open]) {
+    display: none;
+}
+
+/* ---------- ANIMATION ---------- */
+.gd-popup[open] {
+    animation: gd-popup-in var(--gd-popup-duration) var(--gd-popup-easing);
+}
+
+@keyframes gd-popup-in {
+    from {
+        scale: 0;
+    }
+
+    to {
+        scale: 1;
+    }
+}
+
+.gd-popup::backdrop {
+    background: color-mix(in srgb,
+            var(--gd-popup-backdrop-colour) calc(var(--gd-popup-backdrop-opacity) * 100%),
+            transparent);
+}
+
+.gd-popup>form:has(> .gd-popup__close) {
+    display: contents;
+}
+
+/* ---------- PARTS ---------- */
+.gd-popup__close {
+    position: absolute;
+    top: -2.4em;
+    left: -2.4em;
+    z-index: 2;
+    font-size: var(--gd-popup-close-font-size);
+}
+
+.gd-popup .gd-popup__title {
+    display: block;
+    margin: 0;
+    padding: var(--_popup-title-top) var(--_popup-title-pad) var(--_popup-title-bottom);
+    text-align: center;
+    font-size: var(--gd-popup-title-font-size);
+    opacity: 1;
+    text-transform: none;
+    letter-spacing: normal;
+    overflow-wrap: anywhere;
+}
+
+.gd-popup__body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--_popup-gap);
+    padding: var(--_popup-pad);
+    text-align: center;
+}
+
+.gd-popup__body>form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--_popup-gap);
+}
+
+.gd-popup__body .gd-popup__row {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--_popup-gap);
+}
+
+/* 
+==========================================================================
+12. OVERLAY ICONS
+========================================================================== 
+*/
+.gd-icon {
+    overflow: visible;
+    filter: drop-shadow(calc(var(--gd-icon-shadow-x) * 1cqmin) calc(var(--gd-icon-shadow-y) * 1cqmin) calc(var(--gd-icon-shadow-blur) * 1cqmin) color-mix(in srgb,
+                var(--gd-icon-shadow-colour) calc(var(--gd-icon-shadow-opacity) * 100%),
+                transparent));
+}
+
+.gd-icon__outline {
+    fill: var(--gd-icon-outline-colour);
+    stroke: var(--gd-icon-outline-colour);
+    stroke-width: calc(var(--gd-icon-outline-width) * 2 * var(--_stroke-s));
+    vector-effect: non-scaling-stroke;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+}
+
+.gd-icon defs>* {
+    vector-effect: non-scaling-stroke;
+}
+
+
+.gd-icon__white {
+    fill: var(--gd-icon-white-fill-colour);
+}
+
+/* ---------- GOLD ICONS ---------- */
+.gd-icon__gold-from {
+    stop-color: var(--gd-icon-gold-from-colour);
+}
+
+.gd-icon__gold-to {
+    stop-color: var(--gd-icon-gold-to-colour);
+}
+
+.gd-icon__gold-highlight {
+    fill: var(--gd-icon-gold-highlight-colour);
+}
+
+.gd-icon__gold-shadow {
+    fill: var(--gd-icon-gold-shadow-colour);
+}
+
+.gd-icon__mask-fill {
+    fill: #fff;
+}
+
+.gd-icon__mask-cut-highlight {
+    fill: #000;
+    transform: translate(calc(var(--gd-icon-gold-highlight-x) * var(--gd-icon-unit) * 1px),
+            calc(var(--gd-icon-gold-highlight-y) * var(--gd-icon-unit) * 1px));
+}
+
+.gd-icon__mask-cut-shadow {
+    fill: #000;
+    transform: translate(calc(var(--gd-icon-gold-shadow-x) * var(--gd-icon-unit) * -1px),
+            calc(var(--gd-icon-gold-shadow-y) * var(--gd-icon-unit) * -1px));
+}
+
+/* ---------- INLINE ICON ---------- */
+.gd-inline-icon {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    vertical-align: middle;
+    container-type: size;
+}
+
+.gd-inline-icon>img,
+.gd-inline-icon>svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
