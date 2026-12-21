@@ -139,10 +139,10 @@ INDEX
     --gd-pusab-outline-colour: #000000;
     --gd-pusab-outline-width: 0.065em;
     --gd-pusab-shadow-colour: #000000;
-    --gd-pusab-shadow-x: 0.05em;
-    --gd-pusab-shadow-y: 0.07em;
+    --gd-pusab-shadow-x: 0.085em;
+    --gd-pusab-shadow-y: 0.065em;
     --gd-pusab-shadow-blur: 0em;
-    --gd-pusab-shadow-opacity: 0.25;
+    --gd-pusab-shadow-opacity: 0.3;
 
     /* 
     ======================================================================
@@ -157,7 +157,7 @@ INDEX
     --gd-goldfont-outline-colour: #000000;
     --gd-goldfont-outline-width: 0.065em;
     --gd-goldfont-shadow-colour: #000000;
-    --gd-goldfont-shadow-x: 0.05em;
+    --gd-goldfont-shadow-x: 0.08em;
     --gd-goldfont-shadow-y: 0.07em;
     --gd-goldfont-shadow-blur: 0em;
     --gd-goldfont-shadow-opacity: 0.25;
