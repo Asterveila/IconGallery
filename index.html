@@ -51,8 +51,52 @@
     <button class="gd-text-btn gd-text-btn--green btn-search-corner" id="btnOpenSearch" aria-label="Search"><span class="gd-overlay"><img class="gd-icon" src="assets/search.png" alt=""></span></button>
     <button class="gd-text-btn gd-text-btn--cyan btn-page-corner" id="btnOpenPagePopup" title="Go to Page"><span id="pageBtnText" class="gd-pusab">1</span></button>
 
-    <button id="btnPrevPage" class="nav-btn nav-prev" style="display: none;"></button>
-    <button id="btnNextPage" class="nav-btn nav-next" style="display: none;"></button>
+    <button id="btnPrevPage" class="gd-arrow-btn gd-arrow-btn--green nav-btn nav-prev" aria-label="Previous page" style="display: none;">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+            <defs>
+                <polygon id="navprev-shape" points="29,50 71,26 71,74"/>
+                <clipPath id="navprev-clip-top"><rect x="-50" y="-50" width="200" height="101"/></clipPath>
+                <clipPath id="navprev-clip-bottom"><rect x="-50" y="50" width="200" height="100"/></clipPath>
+                <mask id="navprev-mask" maskUnits="userSpaceOnUse" x="-50" y="-50" width="200" height="200"><use href="#navprev-shape" class="gd-arrow-btn__mask-shape"/></mask>
+                <linearGradient id="navprev-top" x1="0" y1="0" x2="1" y2="0"><stop offset="0" class="gd-arrow-btn__stop-top-from"/><stop offset="1" class="gd-arrow-btn__stop-top-to"/></linearGradient>
+                <linearGradient id="navprev-bottom" x1="0" y1="0" x2="1" y2="0"><stop offset="0" class="gd-arrow-btn__stop-bottom-from"/><stop offset="1" class="gd-arrow-btn__stop-bottom-to"/></linearGradient>
+            </defs>
+            <use href="#navprev-shape" class="gd-arrow-btn__white"/>
+            <use href="#navprev-shape" class="gd-arrow-btn__black"/>
+            <g clip-path="url(#navprev-clip-top)">
+                <use href="#navprev-shape" class="gd-arrow-btn__fill" fill="url(#navprev-top)" stroke="url(#navprev-top)"/>
+            </g>
+            <g clip-path="url(#navprev-clip-bottom)">
+                <use href="#navprev-shape" class="gd-arrow-btn__inner-shadow"/>
+                <g mask="url(#navprev-mask)">
+                    <use href="#navprev-shape" class="gd-arrow-btn__fill gd-arrow-btn__fill--lifted" fill="url(#navprev-bottom)" stroke="url(#navprev-bottom)"/>
+                </g>
+            </g>
+        </svg>
+    </button>
+    <button id="btnNextPage" class="gd-arrow-btn gd-arrow-btn--green gd-arrow-btn--right nav-btn nav-next" aria-label="Next page" style="display: none;">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+            <defs>
+                <polygon id="navnext-shape" points="29,50 71,26 71,74"/>
+                <clipPath id="navnext-clip-top"><rect x="-50" y="-50" width="200" height="101"/></clipPath>
+                <clipPath id="navnext-clip-bottom"><rect x="-50" y="50" width="200" height="100"/></clipPath>
+                <mask id="navnext-mask" maskUnits="userSpaceOnUse" x="-50" y="-50" width="200" height="200"><use href="#navnext-shape" class="gd-arrow-btn__mask-shape"/></mask>
+                <linearGradient id="navnext-top" x1="0" y1="0" x2="1" y2="0"><stop offset="0" class="gd-arrow-btn__stop-top-from"/><stop offset="1" class="gd-arrow-btn__stop-top-to"/></linearGradient>
+                <linearGradient id="navnext-bottom" x1="0" y1="0" x2="1" y2="0"><stop offset="0" class="gd-arrow-btn__stop-bottom-from"/><stop offset="1" class="gd-arrow-btn__stop-bottom-to"/></linearGradient>
+            </defs>
+            <use href="#navnext-shape" class="gd-arrow-btn__white"/>
+            <use href="#navnext-shape" class="gd-arrow-btn__black"/>
+            <g clip-path="url(#navnext-clip-top)">
+                <use href="#navnext-shape" class="gd-arrow-btn__fill" fill="url(#navnext-top)" stroke="url(#navnext-top)"/>
+            </g>
+            <g clip-path="url(#navnext-clip-bottom)">
+                <use href="#navnext-shape" class="gd-arrow-btn__inner-shadow"/>
+                <g mask="url(#navnext-mask)">
+                    <use href="#navnext-shape" class="gd-arrow-btn__fill gd-arrow-btn__fill--lifted" fill="url(#navnext-bottom)" stroke="url(#navnext-bottom)"/>
+                </g>
+            </g>
+        </svg>
+    </button>
 
     <dialog class="gd-popup popup-fit" id="pagePopup">
         <button type="button" class="gd-main-btn gd-main-btn--green gd-popup__close" id="btnClosePage" aria-label="Close"><span class="gd-overlay"><img src="assets/btnClose.png" alt=""></span></button>

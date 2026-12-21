@@ -660,29 +660,19 @@ OPTION {
 .nav-btn {
   position: absolute;
   top: 50%;
-  width: 95px;
-  height: 114px;
-  background: url("assets/pageNavBtn.png") center/contain no-repeat;
-  border: none;
-  cursor: pointer;
   z-index: 30;
-  transition: transform 0.3s var(--bounce-out);
+  --gd-arrow-btn-size: 224;
+  --nav-edge: 700px;
 }
 
 .nav-prev {
-  left: calc(45% - 660px);
-  transform: translateY(-50%);
-}
-.nav-prev:active {
-  transform: translateY(-50%) scale(1.26);
+  left: calc(45% - var(--nav-edge));
+  translate: 0 -50%;
 }
 
 .nav-next {
-  right: calc(45% - 660px);
-  transform: translateY(-50%) scaleX(-1);
-}
-.nav-next:active {
-  transform: translateY(-50%) scaleX(-1) scale(1.26);
+  right: calc(45% - var(--nav-edge));
+  translate: 0 -50%;
 }
 
 .btn-page-corner {
@@ -713,7 +703,7 @@ OPTION {
 }
 
 .dl-icon {
-  height: 18px;
+  height: 22px;
 }
 
 .info-btn {
@@ -836,16 +826,15 @@ OPTION {
   .nav-btn {
     position: absolute;
     top: calc(70% + 200px);
-    width: 107px;
-    height: 129px;
+    --gd-arrow-btn-size: 252;
   }
 
   .nav-prev {
-    left: calc(70% - 660px);
+    left: calc(70% - var(--nav-edge));
   }
 
   .nav-next {
-    right: calc(70% - 660px);
+    right: calc(70% - var(--nav-edge));
   }
 
   .btn-page-corner {
