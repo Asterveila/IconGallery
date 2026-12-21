@@ -26,10 +26,9 @@ INDEX
 */
 @font-face {
     font-family: "Pusab";
-    src: url("assets/pusab.woff2") format("woff2"),
-        url("assets/pusab.woff") format("woff"),
-        url("assets/pusab.ttf") format("truetype"),
-        url("assets/pusab.otf") format("opentype");
+    src: url("assets/yousuckbro.woff2") format("woff2"),
+        url("assets/yousuckbro.woff") format("woff"),
+        url("assets/yousuckbro.ttf") format("truetype");
     font-weight: normal;
     font-style: normal;
     font-display: swap;
