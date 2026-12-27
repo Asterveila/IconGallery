@@ -1175,9 +1175,6 @@ INDEX
 */
 .gd-icon {
     overflow: visible;
-    filter: drop-shadow(calc(var(--gd-icon-shadow-x) * 1cqmin) calc(var(--gd-icon-shadow-y) * 1cqmin) calc(var(--gd-icon-shadow-blur) * 1cqmin) color-mix(in srgb,
-                var(--gd-icon-shadow-colour) calc(var(--gd-icon-shadow-opacity) * 100%),
-                transparent));
 }
 
 .gd-icon__outline {

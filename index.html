@@ -3,14 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Icon Gallery v1.5</title>
+    <title>Icon Gallery v1.6</title>
     <link rel="icon" type="image/x-icon" href="/assets/pageIcon.ico">
-    <meta property="og:title" content="Icon Gallery v1.5"/>
+    <meta property="og:title" content="Icon Gallery v1.6"/>
     <meta property="og:description" content="Museum of Geometry Dash free-to-use icons!"/>
     <meta property="og:image" content="https://iconsgallery.pages.dev/assets/embedIcon.png"/>
     <meta name="twitter:card" content="summary">
     <link rel="stylesheet" href="GD.css">
     <link rel="stylesheet" href="gallery.css">
+    <link rel="stylesheet" href="newsHub.css">
 </head>
 <body>
 
@@ -20,22 +21,30 @@
 
     <div id="portraitWarning">
         <img src="assets/GALLERY.png" width="90%" style="max-width: 520px; margin-bottom: 20px;">
-        <h1 class="gd-goldfont" data-text="Rotate your device!" style="font-size: 2.5rem; text-align: center;">Rotate your device!</h1>
+        <h1 class="gd-goldfont" data-text="Heads Up!" style="font-size: 2.5rem; text-align: center;">Heads Up!</h1>
         <p class="gd-pusab" style="margin-top: 15px; margin-bottom: 25px; font-size: 1.2rem; text-align: center;">
-            This gallery is best viewed in landscape!<br>
-            aka, on a wider screen.<br>
-            If you still wanna browse without<br>
-            rotating your phone, though...<br>
-            You can! Just click the button below.<br><br>
+            This gallery was designed to be viewed<br>
+            on a horizontal screen (Landscape)!<br>
+            You don't HAVE to rotate your phone, <br>
+            as we have made a mobile-specific layout <br>
+            that should look good!<br>
+            However, if there's anything that looks off, <br>
+            please keep this in mind.<br>
+            Thanks for using Icon Gallery!
 
-            Esta página web se ve mejor en landscape<br>
-            (osea, en horizontal)<br>
-            Si aún así quieres verla en<br>
-            vertical y no voltear tu teléfono...<br>
-            También puedes! Clickea el botón de abajo.
+            <br><br>
+
+            Esta página web fue diseñada para<br>
+            ser vista en una pantalla horizontal (Landscape)!<br>
+            No TIENES que rotar tu teléfono, ya que<br>
+            hicimos un diseño específico para móviles <br>
+            que debería verse bien!<br>
+            Sin embargo, si hay algo que se ve mal, <br>
+            por favor ten esto en cuenta.<br>
+            ¡Gracias por usar Icon Gallery!
         </p>
 
-        <button id="btnDismissWarning" class="gd-text-btn gd-text-btn--green" style="font-size: 28px;"><span class="gd-pusab">Continue Anyway</span></button>
+        <button id="btnDismissWarning" class="gd-text-btn gd-text-btn--green" style="font-size: 28px;"><span class="gd-pusab">Continue</span></button>
     </div>
 
     <div class="gd-frame-overlay"></div>
@@ -109,6 +118,60 @@
 
     <a href="https://gallerysubmit.pages.dev/" class="gd-main-btn gd-main-btn--pink btn-submit-corner" aria-label="Submit Icon"><span class="gd-overlay"><img class="gd-icon" src="assets/upload.png" alt=""></span></a>
     <button class="gd-main-btn gd-main-btn--green btn-settings-corner" id="btnOpenSettings" aria-label="Settings"><span class="gd-overlay"><img class="gd-icon" src="assets/gear.png" alt=""></span></button>
+    <button class="gd-main-btn gd-main-btn--cyan btn-news-corner" id="btnOpenNews" aria-label="News Hub"><span class="gd-overlay"><img class="gd-icon" src="assets/notifs.png" alt=""></span></button>
+
+    <dialog class="gd-popup gd-square--blue" id="newsPopup">
+        <button type="button" class="gd-main-btn gd-main-btn--green gd-popup__close" id="btnCloseNews" aria-label="Close"><span class="gd-overlay"><img src="assets/btnClose.png" alt=""></span></button>
+        <h2 class="gd-popup__title gd-goldfont" data-text="News Hub">News Hub</h2>
+        <div class="news-tools">
+            <button type="button" class="gd-text-btn gd-text-btn--cyan" id="btnNewsGoTo" title="Go to page"><span class="gd-pusab" id="newsPageButtonText" style="font-size: 0.8em; transform: translateX(-0.05em)">1</span></button>
+            <button type="button" class="gd-text-btn gd-text-btn--green" id="btnNewsSearch" aria-label="Search news"><span class="gd-overlay"><img class="gd-icon" src="assets/search.png" alt=""></span></button>
+        </div>
+        <div class="gd-popup__body">
+            <div class="news-browser">
+                <div class="news-filters">
+                    <button type="button" class="gd-profile-btn gd-profile-btn--blue news-filter" data-type="" aria-pressed="true"><span class="gd-pusab" style="font-size: 24px">All</span></button>
+                    <button type="button" class="gd-profile-btn gd-profile-btn--gray news-filter" data-type="accept" aria-pressed="false" aria-label="Accepted"><img src="assets/iconAccepted.png" alt=""></button>
+                    <button type="button" class="gd-profile-btn gd-profile-btn--gray news-filter" data-type="reject" aria-pressed="false" aria-label="Rejected"><img src="assets/iconRejected.png" alt=""></button>
+                    <button type="button" class="gd-profile-btn gd-profile-btn--gray news-filter" data-type="unlist" aria-pressed="false" aria-label="Unlisted"><img src="assets/iconUnlisted.png" alt=""></button>
+                    <button type="button" class="gd-profile-btn gd-profile-btn--gray news-filter" data-type="relist" aria-pressed="false" aria-label="Relisted"><img src="assets/iconRelisted.png" alt=""></button>
+                    <button type="button" class="gd-profile-btn gd-profile-btn--gray news-filter" data-type="remove" aria-pressed="false" aria-label="Removed"><img src="assets/iconRemoved.png" alt=""></button>
+                </div>
+                <ul class="news-list" id="newsList"></ul>
+            </div>
+            <div class="news-pager">
+                <button type="button" class="gd-arrow-btn gd-arrow-btn--green" id="btnNewsPrevious" aria-label="Newer news"></button>
+                <span class="gd-pusab" id="newsPageLabel"></span>
+                <button type="button" class="gd-arrow-btn gd-arrow-btn--green gd-arrow-btn--right" id="btnNewsNext" aria-label="Older news"></button>
+            </div>
+        </div>
+    </dialog>
+
+    <dialog class="gd-popup popup-fit" id="newsPagePopup">
+        <button type="button" class="gd-main-btn gd-main-btn--green gd-popup__close" id="btnCloseNewsPage" aria-label="Close"><span class="gd-overlay"><img src="assets/btnClose.png" alt=""></span></button>
+        <h2 class="gd-popup__title gd-goldfont" data-text="Go to page">Go to page</h2>
+        <div class="gd-popup__body">
+            <input type="number" id="newsPageInput" placeholder="Page number..." class="search-input gd-chatfont">
+            <button type="button" class="gd-text-btn gd-text-btn--green" id="btnRunNewsPage" style="font-size: 32px;"><span class="gd-pusab">Go</span></button>
+        </div>
+    </dialog>
+
+    <dialog class="gd-popup popup-fit" id="newsSearchPopup">
+        <button type="button" class="gd-main-btn gd-main-btn--green gd-popup__close" id="btnCloseNewsSearch" aria-label="Close"><span class="gd-overlay"><img src="assets/btnClose.png" alt=""></span></button>
+        <h2 class="gd-popup__title gd-goldfont" data-text="Search News">Search News</h2>
+        <div class="gd-popup__body">
+            <input type="text" id="newsSearchInput" placeholder="Keyword... (empty = all)" class="search-input gd-chatfont">
+            <button type="button" class="gd-text-btn gd-text-btn--green" id="btnRunNewsSearch" style="font-size: 32px;"><span class="gd-pusab">Search</span></button>
+        </div>
+    </dialog>
+
+    <dialog class="gd-popup popup-fit gd-square--brown" id="attachmentPopup">
+        <button type="button" class="gd-main-btn gd-main-btn--green gd-popup__close" id="btnCloseAttachment" aria-label="Close"><span class="gd-overlay"><img src="assets/btnClose.png" alt=""></span></button>
+        <h2 class="gd-popup__title gd-goldfont" data-text="View Attachment">View Attachment</h2>
+        <div class="gd-popup__body">
+            <img id="attachmentImage" alt="Attachment">
+        </div>
+    </dialog>
 
     <div class="menu-views">
         <button class="gd-pressable view-btn" id="viewGrid" title="Grid View"></button>
@@ -193,5 +256,6 @@
     </p></footer>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
     <script src="gallery.js"></script>
+    <script src="newsHub.js"></script>
 </body>
 </html>
