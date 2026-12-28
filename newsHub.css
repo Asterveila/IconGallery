@@ -263,3 +263,68 @@
 	--gd-goldfont-top-colour: #a80f0f;
 	--gd-goldfont-bottom-colour: #e04444;
 }
+
+#newsPopup { --news-list-scale: 1; }
+.news-cell { zoom: var(--news-list-scale); }
+
+/* I HATE MOBILE I HATE MOBILE I HATE MOBILE I HATE MOBILE I HATE MOBILE I HATE MOBILE I HATE MOBILE */
+/* YEARS OF TECHNOLOGICAL EVOLUTION WE ARE MAKING THE MACHINE THAT MAKES PPL STUPID INSTEAD OF MAKING PHONES BEHAVE LIKE PCS */
+/* THE WORLD IS DOOMED WE'RE ALL FUCKING STUPID I HATE MOBILE */
+@media screen and (max-width: 900px) and (orientation: portrait) {
+	#newsPopup {
+		--news-title-size: 18px;
+		--news-text-size: 13px;
+		--news-page-size: 22px;
+		--news-sticker-size: 60px;
+		--news-image-size: 48px;
+		--news-header-size: 28px;
+		--news-filter-size: 8px;
+		--news-tool-size: 44px;
+		--news-row-space: 6px;
+		--news-all-scale: 0.7;
+		--news-goto-scale: 0.4;
+		--news-tool-shrink: 0.1;
+		--news-tool-stroke: 3px;
+		--news-tool-font: 2em;
+
+		zoom: calc(1 / var(--page-zoom, 1));
+		transform: none;
+		width: 85vw;
+		height: 80vh;
+		height: 80dvh;
+	}
+	#newsPopup .gd-popup__title { font-size: var(--news-header-size); }
+	#newsPopup .gd-popup__body { padding: 8px 10px 12px; gap: 8px; }
+
+	#newsPopup .news-browser {
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+		flex: 1 1 0;
+		width: 100%;
+		left: 0;
+		top: 0;
+	}
+
+	#newsPopup .news-filters { position: static; flex-direction: row; gap: 14px; margin: var(--news-row-space) 0; }
+	#newsPopup .news-filter { font-size: var(--news-filter-size); }
+	#newsPopup .news-filter span { display: inline-block; transform: scale(var(--news-all-scale)); }
+
+	#newsPopup .news-list { flex: 1; min-height: 0; border-width: 4px; border-radius: 12px; }
+	#newsPopup .news-image { width: var(--news-image-size); }
+
+	#newsPopup .news-tools { position: static; flex-direction: row; font-size: 16px; margin: var(--news-row-space) 0; }
+	#newsPopup .news-tools button {
+		--gd-auto-scale: 1;
+		--gd-small-stroke-curve: var(--news-tool-shrink);
+		--gd-small-deco-curve: var(--news-tool-shrink);
+		--gd-text-btn-black-stroke: var(--news-tool-stroke);
+		--gd-text-btn-white-stroke: var(--news-tool-stroke);
+		font-size: var(--news-tool-font);
+	}
+	#newsPopup #newsPageButtonText { display: inline-block; transform: scale(var(--news-goto-scale)); }
+
+	#newsPopup .news-pager { margin-top: 0; }
+	#newsPopup .news-pager .gd-arrow-btn { --gd-arrow-btn-size: 60; }
+}
+

@@ -130,4 +130,20 @@
 
 	previousButton.addEventListener("click", () => loadPage(currentPage - 1));
 	nextButton.addEventListener("click", () => loadPage(currentPage + 1));
+
+	const newsPopup = element("newsPopup");
+	const newsTools = newsPopup.querySelector(".news-tools");
+	const newsBody = newsPopup.querySelector(".gd-popup__body");
+	const phoneLayout = window.matchMedia("(max-width: 900px) and (orientation: portrait)");
+
+	function applyPhoneLayout() {
+		newsPopup.style.setProperty("--page-zoom", document.body.style.zoom || 1);
+		if (phoneLayout.matches) {
+			newsBody.insertBefore(newsTools, previousButton.parentElement);
+		} else {
+			newsPopup.insertBefore(newsTools, newsBody);
+		}
+	}
+	window.addEventListener("resize", applyPhoneLayout);
+	applyPhoneLayout();
 })();
